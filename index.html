@@ -217,7 +217,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 <body>
 <header class="top" id="top">
   <div class="wrap">
-    <a class="logo" href="#" aria-label="WULS - strona główna"><img class="l-w" src="img/logo-w.webp" width="720" height="180" alt="WULS Wasser und Lüftung Services"><img class="l-d" src="img/logo.webp" width="720" height="180" alt=""></a>
+    <a class="logo" href="#" aria-label="WULS - strona główna"><img class="l-w" src="img/logo-w.webp" width="360" height="90" alt="WULS Wasser und Lüftung Services"><img class="l-d" src="img/logo.webp" width="360" height="90" alt=""></a>
     <nav class="menu" id="menu" aria-label="Menu">
       <a href="#zakres">Zakres prac</a>
       <a href="#realizacje">Realizacje</a>
@@ -350,7 +350,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
         <dt>Obszar</dt><dd>zachodnia Polska i Niemcy</dd>
       </dl>
     </div>
-    <form id="form" action="mailto:kontakt@wuls.pl" method="post" enctype="text/plain">
+    <form id="form" action="#kontakt">
       <h3>Opisz zlecenie</h3>
       <label>Imię i nazwisko<input name="imie" autocomplete="name" required></label>
       <label>Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
@@ -365,7 +365,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 <footer>
   <div class="wrap">
     <div class="st-grid">
-      <div><img src="img/logo-w.webp" width="720" height="180" alt="WULS" loading="lazy"><br>Hydraulika, ogrzewanie i wentylacja.<br>Zielona Góra, zachodnia Polska i Niemcy.</div>
+      <div><img src="img/logo-w.webp" width="360" height="90" alt="WULS" loading="lazy"><br>Hydraulika, ogrzewanie i wentylacja.<br>Zielona Góra, zachodnia Polska i Niemcy.</div>
       <div><h3>Kontakt</h3><ul><li><a href="tel:+48669113188">669 113 188</a></li><li><a href="mailto:kontakt@wuls.pl">kontakt@wuls.pl</a></li></ul></div>
       <div><h3>Strona</h3><ul><li><a href="#zakres">Zakres prac</a></li><li><a href="#realizacje">Realizacje</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
     </div>
@@ -374,7 +374,11 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 </footer>
 <script>
 (function(){var t=document.getElementById('top'),b=document.getElementById('burger');
-function s(){t.classList.toggle('on',scrollY>40)}s();addEventListener('scroll',s,{passive:true});
+var r=0;function s(){if(r)return;r=requestAnimationFrame(function(){r=0;t.classList.toggle('on',scrollY>40)})}s();addEventListener('scroll',s,{passive:true});
+document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var f=e.target;location.href='mailto:kontakt@wuls.pl?subject='+encodeURIComponent('Zapytanie ze strony')+'&body='+encodeURIComponent(f.imie.value+'
+Tel. '+f.telefon.value+'
+
+'+f.opis.value)});
 b.addEventListener('click',function(){var o=t.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){t.classList.remove('open');b.setAttribute('aria-expanded',false)})});
 var g=document.getElementById('tasma'),d=false,x0=0,s0=0,m=0;
